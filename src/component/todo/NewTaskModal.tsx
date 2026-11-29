@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { TaskCategory, TaskPriority, TaskStatus } from '@/types/todo';
+import { STATUS_LEVEL, TASK_STATUS } from '@/redux/features/tasks';
 
 interface NewTaskInput {
   title: string;
@@ -87,9 +88,13 @@ export function NewTaskModal({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="border-zinc-800 bg-[#18181b] text-zinc-200">
-                  <SelectItem value="PENDING">Pending</SelectItem>
-                  <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
-                  <SelectItem value="DONE">Done</SelectItem>
+                  {
+                    TASK_STATUS.map((status) => (
+                        <SelectItem key={status} value={status} >
+                          {STATUS_LEVEL[status]}
+                        </SelectItem>
+                    ))
+                  }
                 </SelectContent>
               </Select>
             </div>

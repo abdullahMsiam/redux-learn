@@ -18,6 +18,8 @@ import {
 } from '@/components/ui/select';
 import type { TaskCategory, TaskPriority, TaskStatus } from '@/types/todo';
 import { STATUS_LEVEL, TASK_STATUS } from '@/redux/features/tasks';
+import { useAppDispatch } from '@/redux/hooks';
+import { addTask } from '@/redux/features/tasks/tasks.slice';
 
 interface NewTaskInput {
   title: string;
@@ -42,10 +44,20 @@ export function NewTaskModal({
   const [priority, setPriority] = useState<TaskPriority>('MEDIUM');
   const [category, setCategory] = useState<TaskCategory>('GENERAL');
 
+  const dispatch = useAppDispatch(); 
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = title.trim();
     if (!trimmed) return;
+
+    const values = {
+      title: trimmed,
+      status,
+      priority,
+      category,
+    };
+    dispatch(addTask(values)); 
 
     onAddTask({ title: trimmed, status, priority, category });
     setTitle('');
